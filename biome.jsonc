@@ -52,6 +52,26 @@
       }
     },
     {
+      // The MLflow eval example runs one on-device model, so records, tool turns and
+      // judge calls are awaited one after another on purpose.
+      "includes": ["examples/mlflow-eval/**/*.js"],
+      "linter": {
+        "rules": {
+          "performance": { "noAwaitInLoops": "off" }
+        }
+      }
+    },
+    {
+      // Examples are self-contained on purpose so users can read and copy them
+      // wholesale; a client and its error type staying in one file is intentional.
+      "includes": ["examples/**/*.js"],
+      "linter": {
+        "rules": {
+          "style": { "noExcessiveClassesPerFile": "off" }
+        }
+      }
+    },
+    {
       // Runtime guards and streaming reads; globals make static analysis noisy here.
       "includes": [
         "packages/instrumentation-prompt-api/src/instrumentation.ts"
