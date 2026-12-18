@@ -74,13 +74,13 @@ header {
   border-radius: 4px;
 }
 
-.icon-btn:hover:not(:disabled) {
-  background: color-mix(in srgb, Highlight 15%, transparent);
-}
-
 .icon-btn:disabled {
   cursor: default;
   opacity: 0.4;
+}
+
+.icon-btn:hover:not(:disabled) {
+  background: color-mix(in srgb, Highlight 15%, transparent);
 }
 
 .scope {

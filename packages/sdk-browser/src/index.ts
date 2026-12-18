@@ -1,7 +1,7 @@
+import type { InstrumentationConfig } from "@built-in-ai-obs/core";
 import {
   browserResourceAttributes,
   DEFAULT_CAPTURE_CONFIG,
-  type InstrumentationConfig,
 } from "@built-in-ai-obs/core";
 import { PromptApiInstrumentation } from "@built-in-ai-obs/instrumentation-prompt-api";
 import { context, propagation, trace } from "@opentelemetry/api";

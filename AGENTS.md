@@ -72,7 +72,7 @@ Edit the version in `pnpm-workspace.yaml`:
 
 ```yaml
 catalog:
-  typescript: ^5.10.0   # bump here
+  typescript: ^5.10.0 # bump here
   vitest: ^3.3.0
 ```
 
@@ -163,14 +163,14 @@ pnpm mlflow            # optional: local trace UI at http://localhost:5000/?expe
 
 Prefer root scripts when available:
 
-| Script | Package |
-| --- | --- |
-| `pnpm dev:playground` | `@built-in-ai-obs/playground` |
-| `pnpm build:playground` | `@built-in-ai-obs/playground` |
-| `pnpm dev:minimal` | `@built-in-ai-obs/example-minimal` |
-| `pnpm build:minimal` | `@built-in-ai-obs/example-minimal` |
-| `pnpm dev:extension` | `@built-in-ai-obs/devtools-extension` |
-| `pnpm build:extension` | `@built-in-ai-obs/devtools-extension` |
+| Script                  | Package                               |
+| ----------------------- | ------------------------------------- |
+| `pnpm dev:playground`   | `@built-in-ai-obs/playground`         |
+| `pnpm build:playground` | `@built-in-ai-obs/playground`         |
+| `pnpm dev:minimal`      | `@built-in-ai-obs/example-minimal`    |
+| `pnpm build:minimal`    | `@built-in-ai-obs/example-minimal`    |
+| `pnpm dev:extension`    | `@built-in-ai-obs/devtools-extension` |
+| `pnpm build:extension`  | `@built-in-ai-obs/devtools-extension` |
 
 For other packages, use Turborepo filters:
 

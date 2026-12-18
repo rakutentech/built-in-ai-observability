@@ -1,5 +1,6 @@
 import type { StoredSpan } from "../storage/indexed-db.js";
-import { el, iconButton, plural, type SpanView } from "./panel-utils.js";
+import type { SpanView } from "./panel-utils.js";
+import { el, iconButton, plural } from "./panel-utils.js";
 import { renderSpanDetail } from "./span-detail.js";
 import { groupSpans } from "./span-groups.js";
 import { buildSpanList } from "./span-list.js";

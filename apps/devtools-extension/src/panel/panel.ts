@@ -1,16 +1,10 @@
-import {
-  type PanelRequest,
-  type PanelResponses,
-  TRACES_UPDATED,
-} from "../shared/messages.js";
+import type { PanelRequest, PanelResponses } from "../shared/messages.js";
+import { TRACES_UPDATED } from "../shared/messages.js";
 import type { StoredSpan, TraceSummary } from "../storage/indexed-db.js";
 import { el } from "./panel-utils.js";
 import { createTraceDrawer } from "./trace-drawer.js";
-import {
-  renderFlatList,
-  renderGroupedList,
-  type TraceListRender,
-} from "./trace-list.js";
+import type { TraceListRender } from "./trace-list.js";
+import { renderFlatList, renderGroupedList } from "./trace-list.js";
 
 const REFRESH_DEBOUNCE_MS = 250;
 const EMPTY_LIST =

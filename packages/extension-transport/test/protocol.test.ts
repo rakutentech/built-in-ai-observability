@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
+import type { SerializedSpan } from "../src/protocol.js";
 import {
   isSpanMessage,
   MESSAGE_SOURCE,
   PROTOCOL_VERSION,
-  type SerializedSpan,
   SPAN_MESSAGE_TYPE,
   validateSerializedSpan,
 } from "../src/protocol.js";

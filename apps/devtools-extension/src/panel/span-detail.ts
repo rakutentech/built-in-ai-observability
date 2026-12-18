@@ -1,17 +1,18 @@
 import type { StoredSpan } from "../storage/indexed-db.js";
 import { formatContextUtilization } from "./context-meta.js";
 import { spanInputs, spanOutputs } from "./message-preview.js";
+import type { MetaEntry } from "./panel-utils.js";
 import {
   buildTabs,
   el,
   formatDuration,
   isErrorStatus,
-  type MetaEntry,
   metaList,
 } from "./panel-utils.js";
 import { renderAttributesTab } from "./render-attributes.js";
 import { renderSpanIo } from "./render-io.js";
-import { type SpanGroups, spanContextUtilization } from "./span-groups.js";
+import type { SpanGroups } from "./span-groups.js";
+import { spanContextUtilization } from "./span-groups.js";
 import { formatDateTime } from "./time-format.js";
 
 function renderIoTab(span: StoredSpan): HTMLElement {

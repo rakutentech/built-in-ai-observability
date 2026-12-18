@@ -20,7 +20,6 @@ pnpm install
 pnpm build
 ```
 
-
 ### Built-in AI Observability SDK
 
 ```typescript
@@ -72,25 +71,22 @@ Tabs cover plain text, image and audio prompts, and tool calling.
 pnpm mlflow   # http://localhost:5000, then pick MLflow in the playground
 ```
 
-
-
 ## Packages
 
-
-| Package                                   | Purpose                                                              |
-| ----------------------------------------- | -------------------------------------------------------------------- |
+| Package                                       | Purpose                                                              |
+| --------------------------------------------- | -------------------------------------------------------------------- |
 | `@built-in-ai-obs/core`                       | Semantic conventions, types, message encoding, browser runtime attrs |
 | `@built-in-ai-obs/instrumentation-prompt-api` | Host-agnostic `LanguageModel` instrumentation                        |
-| `@built-in-ai-obs/sdk-browser`                | Built-in AI Observability SDK                                             |
+| `@built-in-ai-obs/sdk-browser`                | Built-in AI Observability SDK                                        |
 | `@built-in-ai-obs/extension-transport`        | Span exporter for extension `postMessage` bridge                     |
 
 ## Repository layout
 
-| Directory  | Contents                                                                        |
-| ---------- | ------------------------------------------------------------------------------- |
-| `packages/`| Published libraries                                                              |
-| `examples/`| Minimal apps written to be read and copied into your own project                 |
-| `apps/`    | The DevTools extension (shipped) and the playground (internal harness, not a template) |
+| Directory   | Contents                                                                               |
+| ----------- | -------------------------------------------------------------------------------------- |
+| `packages/` | Published libraries                                                                    |
+| `examples/` | Minimal apps written to be read and copied into your own project                       |
+| `apps/`     | The DevTools extension (shipped) and the playground (internal harness, not a template) |
 
 ## Privacy
 

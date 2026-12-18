@@ -38,5 +38,4 @@ export interface PanelResponses {
 }
 
 export type PanelResponse<T extends PanelRequest["type"]> =
-  | PanelResponses[T]
-  | { error: string };
+  PanelResponses[T] | { error: string };

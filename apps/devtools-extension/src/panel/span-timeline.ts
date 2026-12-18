@@ -1,10 +1,6 @@
 import type { StoredSpan } from "../storage/indexed-db.js";
-import {
-  el,
-  formatDuration,
-  isErrorStatus,
-  type SpanView,
-} from "./panel-utils.js";
+import type { SpanView } from "./panel-utils.js";
+import { el, formatDuration, isErrorStatus } from "./panel-utils.js";
 import type { SpanGroups } from "./span-groups.js";
 
 const PERCENT = 100;

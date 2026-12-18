@@ -1,15 +1,13 @@
 import type { HrTime } from "@opentelemetry/api";
+import type { ReadableSpan } from "@opentelemetry/sdk-trace";
 import {
   InMemorySpanExporter,
-  type ReadableSpan,
   SimpleSpanProcessor,
   TracerProvider,
 } from "@opentelemetry/sdk-trace";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import {
-  PromptApiInstrumentation,
-  type PromptInstrumentationOptions,
-} from "../src/instrumentation.js";
+import type { PromptInstrumentationOptions } from "../src/instrumentation.js";
+import { PromptApiInstrumentation } from "../src/instrumentation.js";
 
 const CONTEXT_WINDOW = 4096;
 const SPAN_STATUS_ERROR = 2;

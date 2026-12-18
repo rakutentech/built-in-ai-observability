@@ -1,26 +1,20 @@
+import type {
+  InstrumentationConfig,
+  ToolCallInfo,
+  ToolResponseInfo,
+} from "@built-in-ai-obs/core";
 import {
   ERROR_TYPE,
   GEN_AI,
-  type InstrumentationConfig,
   OPERATION_EXECUTE_TOOL,
   TOOL_TYPE_FUNCTION,
-  type ToolCallInfo,
-  type ToolResponseInfo,
   truncateAttribute,
   WEB_AI,
 } from "@built-in-ai-obs/core";
-import {
-  type Attributes,
-  type Context,
-  SpanKind,
-  SpanStatusCode,
-  type Tracer,
-} from "@opentelemetry/api";
-import {
-  type PendingToolCall,
-  promptApiAttributes,
-  type SessionState,
-} from "./session.js";
+import type { Attributes, Context, Tracer } from "@opentelemetry/api";
+import { SpanKind, SpanStatusCode } from "@opentelemetry/api";
+import type { PendingToolCall, SessionState } from "./session.js";
+import { promptApiAttributes } from "./session.js";
 
 const UNKNOWN_TOOL = "unknown";
 
