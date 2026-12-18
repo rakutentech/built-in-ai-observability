@@ -8,15 +8,15 @@ No background in evals or prompt management needed. The page walks through six n
 
 You wrote an agent and its system prompt. Is it any good, and how do you make it better without guessing?
 
-| Word | What it means here |
-| --- | --- |
-| **Prompt registry** | A versioned store for prompt text. Changing a prompt makes version 2, not an edit. The agent loads whichever version you ask for |
-| **Trace** | A recording of one request: every model call and every tool call, with inputs, outputs and timings |
-| **Dataset** | Example questions plus what a good answer looks like (the *expectations*) |
-| **Scorer** | A check that grades one answer: a piece of code, or a second model call acting as a judge |
-| **Evaluation** | Run the agent on every dataset question, grade each answer with the scorers, and average the grades. That average is your baseline |
-| **Optimization** | Show a model the questions the agent failed and ask it to rewrite the prompt. Keep the rewrite if it scores higher |
-| **Train / test split** | Optimize on the *train* questions, then check on *test* questions it never saw. A gain on both is real. A gain only on train is memorization |
+| Word                   | What it means here                                                                                                                           |
+| ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Prompt registry**    | A versioned store for prompt text. Changing a prompt makes version 2, not an edit. The agent loads whichever version you ask for             |
+| **Trace**              | A recording of one request: every model call and every tool call, with inputs, outputs and timings                                           |
+| **Dataset**            | Example questions plus what a good answer looks like (the _expectations_)                                                                    |
+| **Scorer**             | A check that grades one answer: a piece of code, or a second model call acting as a judge                                                    |
+| **Evaluation**         | Run the agent on every dataset question, grade each answer with the scorers, and average the grades. That average is your baseline           |
+| **Optimization**       | Show a model the questions the agent failed and ask it to rewrite the prompt. Keep the rewrite if it scores higher                           |
+| **Train / test split** | Optimize on the _train_ questions, then check on _test_ questions it never saw. A gain on both is real. A gain only on train is memorization |
 
 ## Run it
 
@@ -39,29 +39,29 @@ The page runs on one port and MLflow on another. That works because MLflow accep
 
 Open the files in this order. The numbered ones are the steps, and each has a button on the page.
 
-| File | What it is |
-| --- | --- |
-| [`config.js`](./config.js) | Where MLflow is, which experiment, what things are called |
-| [`tools.js`](./tools.js) | A fake order backend and three tools: `get_order_status`, `get_return_policy`, `start_return` |
-| [`agent.js`](./agent.js) | The agent: loads its system prompt from the registry, runs the model with the tools |
-| [`scorers.js`](./scorers.js) | Three scorers: one code check that reads the trace, two LLM judges |
-| [`01-register-prompt.js`](./01-register-prompt.js) | Step 1 |
-| [`02-run-agent.js`](./02-run-agent.js) | Step 2 |
-| [`03-create-dataset.js`](./03-create-dataset.js) | Step 3 |
-| [`04-evaluate.js`](./04-evaluate.js) | Step 4 |
-| [`05-optimize.js`](./05-optimize.js) | Step 5 |
-| [`06-compare.js`](./06-compare.js) | Step 6 |
+| File                                               | What it is                                                                                    |
+| -------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| [`config.js`](./config.js)                         | Where MLflow is, which experiment, what things are called                                     |
+| [`tools.js`](./tools.js)                           | A fake order backend and three tools: `get_order_status`, `get_return_policy`, `start_return` |
+| [`agent.js`](./agent.js)                           | The agent: loads its system prompt from the registry, runs the model with the tools           |
+| [`scorers.js`](./scorers.js)                       | Three scorers: one code check that reads the trace, two LLM judges                            |
+| [`01-register-prompt.js`](./01-register-prompt.js) | Step 1                                                                                        |
+| [`02-run-agent.js`](./02-run-agent.js)             | Step 2                                                                                        |
+| [`03-create-dataset.js`](./03-create-dataset.js)   | Step 3                                                                                        |
+| [`04-evaluate.js`](./04-evaluate.js)               | Step 4                                                                                        |
+| [`05-optimize.js`](./05-optimize.js)               | Step 5                                                                                        |
+| [`06-compare.js`](./06-compare.js)                 | Step 6                                                                                        |
 
 The plumbing is in `lib/`. You don't need it to follow the steps:
 
-| File | What it does | Python equivalent |
-| --- | --- | --- |
-| `lib/tracing.js` | Starts the SDK, which traces the Prompt API. Finds an agent run's trace afterwards | `mlflow.autolog()` |
-| `lib/evaluate.js` | Runs the agent and scorers on each record and logs an evaluation run | `mlflow.genai.evaluate` |
-| `lib/rewriter.js` | The model that rewrites the prompt | the optimizer's reflection model |
-| `lib/dataset.js` | Reads the dataset back | `get_dataset` |
-| `lib/mlflow-client.js` | `fetch()` calls to MLflow's REST API | `MlflowClient` |
-| `lib/output.js`, `lib/page.js` | The log pane, the results table and the button wiring | |
+| File                           | What it does                                                                       | Python equivalent                |
+| ------------------------------ | ---------------------------------------------------------------------------------- | -------------------------------- |
+| `lib/tracing.js`               | Starts the SDK, which traces the Prompt API. Finds an agent run's trace afterwards | `mlflow.autolog()`               |
+| `lib/evaluate.js`              | Runs the agent and scorers on each record and logs an evaluation run               | `mlflow.genai.evaluate`          |
+| `lib/rewriter.js`              | The model that rewrites the prompt                                                 | the optimizer's reflection model |
+| `lib/dataset.js`               | Reads the dataset back                                                             | `get_dataset`                    |
+| `lib/mlflow-client.js`         | `fetch()` calls to MLflow's REST API                                               | `MlflowClient`                   |
+| `lib/output.js`, `lib/page.js` | The log pane, the results table and the button wiring                              |                                  |
 
 And the build files: `index.html` (the page), `sdk-entry.js` and `tsdown.config.ts` (bundle the SDK into `dist/sdk.js`, the only build step), and `serve.js` (a static file server with no dependencies). The example's own files are served unchanged: edit one, reload the page.
 
@@ -71,7 +71,7 @@ And the build files: `index.html` (the page), `sdk-entry.js` and `tsdown.config.
 
 Saves `"You are a customer support assistant for an online store."` as version 1 of the prompt `prompt-api-support-agent`. It is deliberately minimal, so there is something to improve.
 
-**Look at:** MLflow → *Prompts* → `prompt-api-support-agent`.
+**Look at:** MLflow → _Prompts_ → `prompt-api-support-agent`.
 
 **Why a registry?** `agent.js` loads its system prompt from it. That is what lets the optimizer in step 5 swap in a better prompt without touching the agent's code.
 
@@ -90,7 +90,7 @@ invoke_agent                 one question, from start to finish
 
 There is no tracing code in the agent. The SDK patches the Prompt API and exports each call to MLflow (see [Tracing](#tracing)).
 
-**Look at:** MLflow → your experiment → *Traces*. Click the trace to see what the model was sent and what each tool returned. The baseline answers are probably long, in markdown, or ask the customer for things a tool could look up. That is what we will fix.
+**Look at:** MLflow → your experiment → _Traces_. Click the trace to see what the model was sent and what each tool returned. The baseline answers are probably long, in markdown, or ask the customer for things a tool could look up. That is what we will fix.
 
 ### 3. Create the dataset (`03-create-dataset.js`)
 
@@ -100,19 +100,19 @@ Creates a dataset of 10 questions. Each record has:
 - `expectations`: the ground truth the scorers compare against. `expected_facts` is what the answer must say, and `expected_tools` is which tools the agent must call
 - `tags.split`: `train` (7 rows, for the optimizer) or `test` (3 rows, held back)
 
-**Look at:** MLflow → your experiment → *Datasets*.
+**Look at:** MLflow → your experiment → _Datasets_.
 
 ### 4. Evaluate a prompt version (`04-evaluate.js`)
 
 Runs the agent on every record of a split and grades each answer with three scorers:
 
-- `uses_right_tools` (plain code): reads the tool spans from the trace. Passes if the expected tools were called, and `start_return` was *not* called unless the task needed it
+- `uses_right_tools` (plain code): reads the tool spans from the trace. Passes if the expected tools were called, and `start_return` was _not_ called unless the task needed it
 - `correctness` (LLM judge): is every expected fact supported by the answer?
 - `concise` (LLM judge): at most 3 sentences, no markdown?
 
 Run it on version 1 and write down the averages. That is your baseline.
 
-**Look at:** MLflow → *Evaluation runs*. Open the run, click a row, then the trace and the scorer's rationale. On the page, hover a score in the results table to read why.
+**Look at:** MLflow → _Evaluation runs_. Open the run, click a row, then the trace and the scorer's rationale. On the page, hover a score in the results table to read why.
 
 ### 5. Optimize the prompt (`05-optimize.js`)
 
@@ -123,11 +123,11 @@ A small version of what MLflow's optimizers (GEPA, MetaPrompt) do in Python:
 3. Score the new prompt. Keep it if it beats the best so far.
 4. Repeat for the number of rounds you chose, then register the best prompt as a new version.
 
-**Look at:** the log (each round's analysis and candidate), MLflow → *Prompts* → version 2, and the optimization run (a `candidate_score` metric per round).
+**Look at:** the log (each round's analysis and candidate), MLflow → _Prompts_ → version 2, and the optimization run (a `candidate_score` metric per round).
 
 ### 6. Compare on the test split (`06-compare.js`)
 
-Evaluates the old version and the newest one on the 3 test questions the optimizer never saw. In MLflow, select both runs under *Evaluation runs* and click *Compare*.
+Evaluates the old version and the newest one on the 3 test questions the optimizer never saw. In MLflow, select both runs under _Evaluation runs_ and click _Compare_.
 
 If the new version also wins here, the improvement is real. If only the train score rose, the optimizer memorized those 7 examples. With so little data that is a real risk, so add rows to `03-create-dataset.js` to try it.
 
@@ -154,14 +154,14 @@ Scores must be attached to a trace, and the SDK doesn't hand back the ID of the 
 
 MLflow's TypeScript package (`@mlflow/core`) covers tracing. It has no prompt registry, datasets, evaluation or optimization, and it targets Node. Those features exist only in Python. The Python functions are thin layers over REST endpoints, though, the same ones MLflow's UI calls, so `lib/mlflow-client.js` calls them directly:
 
-| What | Endpoints |
-| --- | --- |
-| Prompts | `2.0/mlflow/registered-models/create`, `model-versions/create`, `model-versions/search`, `registered-models/alias`. A prompt is a registered model tagged `mlflow.prompt.is_prompt` |
-| Datasets | `3.0/mlflow/datasets/create`, `datasets/search`, `datasets/{id}/records` |
-| Runs | `2.0/mlflow/runs/create`, `runs/log-batch`, `runs/update` |
-| Scores | `3.0/mlflow/traces/{trace_id}/assessments` |
-| Links | `2.0/mlflow/traces/link-to-run`, `traces/link-prompts` |
-| Finding and reading a trace | `3.0/mlflow/traces/search`, `3.0/mlflow/traces/get?trace_id=…`, `PATCH 3.0/mlflow/traces/{trace_id}/tags` |
+| What                        | Endpoints                                                                                                                                                                           |
+| --------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Prompts                     | `2.0/mlflow/registered-models/create`, `model-versions/create`, `model-versions/search`, `registered-models/alias`. A prompt is a registered model tagged `mlflow.prompt.is_prompt` |
+| Datasets                    | `3.0/mlflow/datasets/create`, `datasets/search`, `datasets/{id}/records`                                                                                                            |
+| Runs                        | `2.0/mlflow/runs/create`, `runs/log-batch`, `runs/update`                                                                                                                           |
+| Scores                      | `3.0/mlflow/traces/{trace_id}/assessments`                                                                                                                                          |
+| Links                       | `2.0/mlflow/traces/link-to-run`, `traces/link-prompts`                                                                                                                              |
+| Finding and reading a trace | `3.0/mlflow/traces/search`, `3.0/mlflow/traces/get?trace_id=…`, `PATCH 3.0/mlflow/traces/{trace_id}/tags`                                                                           |
 
 ### What evaluation writes
 
@@ -176,11 +176,11 @@ The two judges use MLflow's own Correctness and Guidelines judge prompts, run on
 
 ### Prompt API settings used
 
-| Job | Session | `samplingMode` | Why |
-| --- | --- | --- | --- |
-| Agent | one base session per prompt (system prompt as `initialPrompts`, tools), `clone()`d per question | `most-predictable` | Runs should be comparable. Closest to temperature 0 |
-| Judges | `create()` per verdict, `responseConstraint` for `{rationale, result}` | `most-predictable` | Verdicts should be repeatable. A fresh session means a judge never sees earlier rows |
-| Prompt rewriter | `create()` per round, `responseConstraint` for `{analysis, prompt}` | `balanced` | Same failures in, same rewrite out: at `most-predictable` all ten rounds of one run were identical, and nothing could improve |
+| Job             | Session                                                                                         | `samplingMode`     | Why                                                                                                                           |
+| --------------- | ----------------------------------------------------------------------------------------------- | ------------------ | ----------------------------------------------------------------------------------------------------------------------------- |
+| Agent           | one base session per prompt (system prompt as `initialPrompts`, tools), `clone()`d per question | `most-predictable` | Runs should be comparable. Closest to temperature 0                                                                           |
+| Judges          | `create()` per verdict, `responseConstraint` for `{rationale, result}`                          | `most-predictable` | Verdicts should be repeatable. A fresh session means a judge never sees earlier rows                                          |
+| Prompt rewriter | `create()` per round, `responseConstraint` for `{analysis, prompt}`                             | `balanced`         | Same failures in, same rewrite out: at `most-predictable` all ten rounds of one run were identical, and nothing could improve |
 
 Measured in Chrome Canary:
 

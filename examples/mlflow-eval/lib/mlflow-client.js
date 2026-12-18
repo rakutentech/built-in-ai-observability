@@ -261,7 +261,7 @@ export class MlflowClient {
     timeoutMs = 15_000,
   }) {
     const deadline = Date.now() + timeoutMs;
-    for (;;) {
+    while (true) {
       await flush?.();
       const { traces = [] } = await this.call(
         "POST",

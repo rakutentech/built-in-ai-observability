@@ -62,6 +62,16 @@
       }
     },
     {
+      // Examples are self-contained on purpose so users can read and copy them
+      // wholesale; a client and its error type staying in one file is intentional.
+      "includes": ["examples/**/*.js"],
+      "linter": {
+        "rules": {
+          "style": { "noExcessiveClassesPerFile": "off" }
+        }
+      }
+    },
+    {
       // Runtime guards and streaming reads; globals make static analysis noisy here.
       "includes": [
         "packages/instrumentation-prompt-api/src/instrumentation.ts"
