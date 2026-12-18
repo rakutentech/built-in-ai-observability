@@ -15,10 +15,7 @@
  */
 
 type Availability =
-  | "unavailable"
-  | "downloadable"
-  | "downloading"
-  | "available";
+  "unavailable" | "downloadable" | "downloading" | "available";
 
 interface CreateMonitorEventMap {
   downloadprogress: ProgressEvent;
@@ -49,11 +46,7 @@ type CreateMonitorCallback = (monitor: CreateMonitor) => void;
  * `tool-response` require chrome://flags/#prompt-api-tool-use.
  */
 type LanguageModelMessageType =
-  | "text"
-  | "image"
-  | "audio"
-  | "tool-call"
-  | "tool-response";
+  "text" | "image" | "audio" | "tool-call" | "tool-response";
 
 interface LanguageModelExpected {
   languages?: string[];
@@ -99,8 +92,7 @@ interface LanguageModelToolError {
 }
 
 type LanguageModelToolResponse =
-  | LanguageModelToolSuccess
-  | LanguageModelToolError;
+  LanguageModelToolSuccess | LanguageModelToolError;
 
 interface LanguageModelDataContent {
   type: "text" | "image" | "audio";
@@ -144,9 +136,7 @@ type LanguageModelOutput = string | LanguageModelMessageContent[];
 type LanguageModelStreamChunk = string | LanguageModelMessageContent;
 
 type LanguageModelPrompt =
-  | string
-  | LanguageModelMessage[]
-  | LanguageModelMessage;
+  string | LanguageModelMessage[] | LanguageModelMessage;
 
 interface LanguageModelPromptOptions {
   omitResponseConstraintInput?: boolean;

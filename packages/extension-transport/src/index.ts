@@ -1,12 +1,11 @@
 import type { ExportResult } from "@opentelemetry/core";
 import { ExportResultCode } from "@opentelemetry/core";
 import type { ReadableSpan, SpanExporter } from "@opentelemetry/sdk-trace";
+import type { SerializedSpan, SpanMessage } from "./protocol.js";
 import {
   MESSAGE_SOURCE,
   PROTOCOL_VERSION,
-  type SerializedSpan,
   SPAN_MESSAGE_TYPE,
-  type SpanMessage,
 } from "./protocol.js";
 
 function serializeSpan(span: ReadableSpan): SerializedSpan {

@@ -1,12 +1,17 @@
+import type {
+  AssistantTurn,
+  InstrumentationConfig,
+  SessionTelemetryMeta,
+  ToolCallInfo,
+  ToolTraffic,
+} from "@built-in-ai-obs/core";
 import {
-  type AssistantTurn,
   contextAttributes,
   encodeInputMessages,
   encodeOutputMessages,
   encodeSystemInstructions,
   FINISH_STOP,
   GEN_AI,
-  type InstrumentationConfig,
   mlflowChatPreview,
   mlflowChatPreviewFromPrompt,
   mlflowChatPreviewFromPromptAsync,
@@ -16,11 +21,8 @@ import {
   promptHasMediaPreview,
   promptNeedsAsyncMlflowPreview,
   readContextUsage,
-  type SessionTelemetryMeta,
   sessionAttributes,
   TOOL_TYPE_FUNCTION,
-  type ToolCallInfo,
-  type ToolTraffic,
   truncateAttribute,
   WEB_AI,
 } from "@built-in-ai-obs/core";

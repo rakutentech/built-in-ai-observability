@@ -39,10 +39,6 @@ flowchart TB
   INST --> INT --> TRANSPORT --> PIPELINE --> PANEL --> JSON
 ```
 
-
-
-
-
 ## Architecture
 
 ```mermaid
@@ -80,8 +76,6 @@ flowchart TB
   OTEL --> TRANSPORT --> BRIDGE --> STORE --> UI
 ```
 
-
-
 OpenTelemetry is the canonical telemetry model. MLflow, Langfuse, Grafana, Phoenix, and other backends are export destinations, not internal trace formats.
 
 ## Semantic conventions
@@ -91,7 +85,6 @@ Inference spans follow [OpenTelemetry GenAI conventions](https://github.com/open
 Context window measurements are not mapped to `gen_ai.usage.*` token counts. The Prompt API reports context occupancy, not per-request token billing.
 
 Every span carries `web_ai.api.name` so traces stay attributable once more Built-in AI APIs are instrumented.
-
 
 | Span                        | When                                                                            |
 | --------------------------- | ------------------------------------------------------------------------------- |
@@ -103,7 +96,6 @@ Every span carries `web_ai.api.name` so traces stay attributable once more Built
 | `web_ai.clone_session`      | `clone()`; keeps `gen_ai.conversation.id`, new session id                       |
 | `web_ai.destroy_session`    | `destroy()`                                                                     |
 
-
 `session.append()` is not instrumented yet.
 
 ### GenAI attributes
@@ -113,7 +105,6 @@ On inference spans (`generate_content`, tool spans): `gen_ai.provider.name`, `ge
 Not set by design: `gen_ai.request.model` and `gen_ai.usage.*`. The Prompt API exposes no model id or per-request token counts.
 
 ### web_ai attributes
-
 
 | Attribute                               | Purpose                                             |
 | --------------------------------------- | --------------------------------------------------- |
@@ -132,7 +123,6 @@ Not set by design: `gen_ai.request.model` and `gen_ai.usage.*`. The Prompt API e
 | `web_ai.session.*`                      | Session id, parent id, expected inputs/outputs      |
 | `web_ai.stream.chunk_count`             | Streaming chunk count                               |
 | `web_ai.tool.*`                         | Tool declarations and per-turn call/response counts |
-
 
 `gen_ai.conversation.id`, `session.id`, and `web_ai.session.id` carry the same value. Clones keep the conversation id and get a new `web_ai.session.id` with `web_ai.session.parent_id` pointing at the source.
 
@@ -222,8 +212,6 @@ Messages use `protocolVersion: 2`. Only `built-in-ai-obs:*` types are accepted. 
 - **The MAIN-world to extension channel is page-observable.** Spans reach the isolated world via `postMessage`, so other scripts on the page can observe them. The page already owns this data, but on pages with third-party scripts, leave content capture off. Payloads are structurally validated before they reach the extension.
 - **Chrome does not support async iteration of** `ReadableStream`**.** Consume `promptStreaming()` with `getReader()`.
 - **Token usage is unavailable.** The Prompt API exposes no per-request token counts.
-
-
 
 ## Working around a moving API
 

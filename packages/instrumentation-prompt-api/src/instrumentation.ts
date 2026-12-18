@@ -1,33 +1,29 @@
+import type {
+  AssistantTurn,
+  InstrumentationConfig,
+  ToolCallInfo,
+  ToolTraffic,
+} from "@built-in-ai-obs/core";
 import {
-  type AssistantTurn,
   DEFAULT_CAPTURE_CONFIG,
   DEFAULT_PROVIDER_NAME,
   ERROR_TYPE,
   FINISH_STOP,
   FINISH_TOOL_CALL,
   GEN_AI,
-  type InstrumentationConfig,
   OPERATION_INVOKE_AGENT,
   PROMPT_API_NAME,
   readAssistantTurn,
   readContextUsage,
   readContextWindow,
   spanTimestamp,
-  type ToolCallInfo,
-  type ToolTraffic,
   toolCallFromChunk,
   toolTrafficFrom,
   WEB_AI,
 } from "@built-in-ai-obs/core";
-import {
-  type Context,
-  context,
-  type Span,
-  SpanKind,
-  SpanStatusCode,
-  type Tracer,
-  trace,
-} from "@opentelemetry/api";
+import type { Context, Span, Tracer } from "@opentelemetry/api";
+import { context, SpanKind, SpanStatusCode, trace } from "@opentelemetry/api";
+import type { SessionState } from "./session.js";
 import {
   attachOverflowListeners,
   createSessionAttributes,
@@ -39,7 +35,6 @@ import {
   reconcileContextOverflow,
   requestAttributes,
   resultAttributes,
-  type SessionState,
 } from "./session.js";
 import { emitToolExecutionSpans, registerToolCalls } from "./tool-spans.js";
 

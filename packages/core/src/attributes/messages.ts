@@ -1,20 +1,14 @@
 import { truncateAttribute } from "./helpers.js";
+import type { MediaPreview, MultimodalPreviewOptions } from "./multimodal.js";
 import {
   audioFormatFromMime,
   extractMediaPreview,
   extractMediaPreviewAsync,
   isWebmAudio,
-  type MediaPreview,
-  type MultimodalPreviewOptions,
   mediaPreviewDataUri,
 } from "./multimodal.js";
-import {
-  type AssistantTurn,
-  readToolCall,
-  readToolResponse,
-  type ToolCallInfo,
-  type ToolResponseInfo,
-} from "./tools.js";
+import type { AssistantTurn, ToolCallInfo, ToolResponseInfo } from "./tools.js";
+import { readToolCall, readToolResponse } from "./tools.js";
 
 interface MessagePart {
   content?: string;
@@ -56,10 +50,7 @@ interface ToolCallResponsePart {
 }
 
 type EncodedPart =
-  | TextPart
-  | RedactedPart
-  | ToolCallPart
-  | ToolCallResponsePart;
+  TextPart | RedactedPart | ToolCallPart | ToolCallResponsePart;
 
 interface EncodedMessage {
   parts: EncodedPart[];

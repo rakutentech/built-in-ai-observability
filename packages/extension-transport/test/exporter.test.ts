@@ -7,10 +7,10 @@ import {
 import { SimpleSpanProcessor, TracerProvider } from "@opentelemetry/sdk-trace";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { ExtensionSpanExporter } from "../src/index.js";
+import type { SpanMessage } from "../src/protocol.js";
 import {
   isSpanMessage,
   PROTOCOL_VERSION,
-  type SpanMessage,
   validateSerializedSpan,
 } from "../src/protocol.js";
 

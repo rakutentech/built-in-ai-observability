@@ -1,12 +1,7 @@
-import {
-  type SpanSource,
-  validateSerializedSpan,
-} from "@built-in-ai-obs/extension-transport/protocol";
-import {
-  BRIDGE_SPAN,
-  type PanelRequest,
-  TRACES_UPDATED,
-} from "../shared/messages.js";
+import type { SpanSource } from "@built-in-ai-obs/extension-transport/protocol";
+import { validateSerializedSpan } from "@built-in-ai-obs/extension-transport/protocol";
+import type { PanelRequest } from "../shared/messages.js";
+import { BRIDGE_SPAN, TRACES_UPDATED } from "../shared/messages.js";
 import {
   clearTraces,
   exportSpans,
