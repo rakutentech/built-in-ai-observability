@@ -48,6 +48,7 @@ function slowStream(
 }
 
 const NANOS_PER_MS = 1e6;
+const TIMER_JITTER_MS = 5;
 const MS_PER_SECOND = 1000;
 
 function durationMs(span: ReadableSpan | undefined): number {
@@ -762,7 +763,10 @@ describe("PromptApiInstrumentation", () => {
       const [turn] = turnSpans();
       const [toolSpan] = toolSpans();
 
-      expect(durationMs(turn)).toBeGreaterThanOrEqual(generationTailMs);
+      // Timers may fire slightly before the span clock reaches the delay.
+      expect(durationMs(turn)).toBeGreaterThanOrEqual(
+        generationTailMs - TIMER_JITTER_MS
+      );
       expect(durationMs(toolSpan)).toBeLessThan(generationTailMs);
     });
 
