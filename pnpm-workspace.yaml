@@ -11,7 +11,7 @@ allowBuilds:
   lefthook: true
 
 catalog:
-  "@biomejs/biome": ^2.6.11
+  "@biomejs/biome": ^2.6.12
   "@opentelemetry/api": ^1.10.0
   "@opentelemetry/core": ^3.2.0
   "@opentelemetry/exporter-trace-otlp-http": ^0.303.0
@@ -21,9 +21,9 @@ catalog:
   "@types/node": ^26.6.12
   fake-indexeddb: ^6.2.9
   lefthook: ^2.3.3
-  tsdown: ^0.23.10
+  tsdown: ^0.23.13
   turbo: ^2.11.17
   typescript: ^7.1.2
-  ultracite: ^8.3.2
-  vite: ^8.4.4
+  ultracite: ^8.4.2
+  vite: ^8.4.6
   vitest: ^5.1.2
